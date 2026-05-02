@@ -1,0 +1,81 @@
+@model List<Coupon>
+@{
+    ViewData["Title"] = "Manage Coupons";
+}
+
+<h4 class="mb-4">Coupons</h4>
+
+<div class="row">
+    <div class="col-md-4">
+        <div style="background:white; padding:20px; border:1px solid #ddd; border-radius:4px;">
+            <h5>Add Coupon</h5>
+            <form asp-action="CreateCoupon" method="post">
+                <div class="mb-2">
+                    <input name="Code" class="form-control" placeholder="Code (e.g. SAVE10)" required />
+                </div>
+                <div class="mb-2">
+                    <label style="font-size:13px;">Valid From</label>
+                    <input name="ValidFrom" type="datetime-local" class="form-control" required />
+                </div>
+                <div class="mb-2">
+                    <label style="font-size:13px;">Valid To</label>
+                    <input name="ValidTo" type="datetime-local" class="form-control" required />
+                </div>
+                <div class="mb-2">
+                    <input name="Discount" type="number" min="0" max="100"
+                           class="form-control" placeholder="Discount % (0-100)" required />
+                </div>
+                <div class="mb-2 form-check">
+                    <input name="Active" type="checkbox" class="form-check-input" checked value="true" />
+                    <label class="form-check-label" style="font-size:13px;">Active</label>
+                </div>
+                <button type="submit" class="btn btn-amazon w-100">Add Coupon</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div style="background:white; border:1px solid #ddd; border-radius:4px;">
+            <table class="table mb-0">
+                <thead style="background:#f3f3f3;">
+                    <tr>
+                        <th>Code</th>
+                        <th>Discount</th>
+                        <th>Valid From</th>
+                        <th>Valid To</th>
+                        <th>Active</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var coupon in Model)
+                    {
+                        <tr>
+                            <td><strong>@coupon.Code</strong></td>
+                            <td style="color:#b12704;">@coupon.Discount%</td>
+                            <td style="font-size:13px;">@coupon.ValidFrom.ToString("MMM dd, yyyy")</td>
+                            <td style="font-size:13px;">@coupon.ValidTo.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                @if (coupon.Active)
+                                {
+                                    <span style="color:green;">✓</span>
+                                }
+                                else
+                                {
+                                    <span style="color:red;">✗</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-action="DeleteCoupon" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete this coupon?')">
+                                    <input type="hidden" name="id" value="@coupon.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

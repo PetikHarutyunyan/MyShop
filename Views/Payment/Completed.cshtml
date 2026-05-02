@@ -1,0 +1,12 @@
+@model Order
+@{
+    ViewData["Title"] = "Payment Successful";
+}
+
+<div class="text-center mt-5">
+    <h2 class="text-success">Payment Successful!</h2>
+    <p>Order #@Model.Id has been paid successfully.</p>
+    <a asp-controller="Shop" asp-action="Index" class="btn btn-primary mt-3">
+        Continue Shopping
+    </a>
+</div>

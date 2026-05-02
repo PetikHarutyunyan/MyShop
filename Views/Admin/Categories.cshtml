@@ -1,0 +1,55 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<h4 class="mb-4">Categories</h4>
+
+<div class="row">
+    <div class="col-md-4">
+        <div style="background:white; padding:20px; border:1px solid #ddd; border-radius:4px;">
+            <h5>Add Category</h5>
+            <form asp-action="CreateCategory" method="post">
+                <div class="mb-2">
+                    <input name="name" class="form-control" placeholder="Name" required />
+                </div>
+                <div class="mb-2">
+                    <input name="slug" class="form-control" placeholder="Slug (e.g. electronics)" required />
+                </div>
+                <button type="submit" class="btn btn-amazon w-100">Add</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div style="background:white; border:1px solid #ddd; border-radius:4px;">
+            <table class="table mb-0">
+                <thead style="background:#f3f3f3;">
+                    <tr>
+                        <th>Name</th>
+                        <th>Slug</th>
+                        <th>Products</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cat in Model)
+                    {
+                        <tr>
+                            <td>@cat.Name</td>
+                            <td>@cat.Slug</td>
+                            <td>@cat.Products?.Count</td>
+                            <td>
+                                <form asp-action="DeleteCategory" method="post" class="d-inline"
+                                      onsubmit="return confirm('Delete this category?')">
+                                    <input type="hidden" name="id" value="@cat.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

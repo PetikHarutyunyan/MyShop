@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - MyShop</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body { background-color: #f3f3f3; font-family: Arial, sans-serif; }
+
+        /* Top navbar */
+        .navbar-top {
+            background-color: #131921;
+            padding: 8px 16px;
+        }
+        .navbar-top .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar-top .logo span { color: #ff9900; }
+
+        /* Search bar */
+        .search-bar input {
+            border-radius: 4px 0 0 4px;
+            border: none;
+            height: 40px;
+            width: 400px;
+        }
+        .search-bar button {
+            background-color: #ff9900;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            height: 40px;
+            width: 45px;
+            font-size: 18px;
+        }
+        .search-bar button:hover { background-color: #e68a00; }
+
+        /* Cart icon */
+        .cart-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .cart-link:hover { color: #ff9900; }
+        .cart-count {
+            background-color: #ff9900;
+            color: #131921;
+            border-radius: 50%;
+            padding: 1px 6px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        /* Secondary navbar */
+        .navbar-secondary {
+            background-color: #232f3e;
+            padding: 6px 16px;
+        }
+        .navbar-secondary a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            margin-right: 16px;
+        }
+        .navbar-secondary a:hover { color: #ff9900; }
+
+        /* Product card */
+        .product-card {
+            background: white;
+            border-radius: 4px;
+            padding: 16px;
+            height: 100%;
+            transition: box-shadow 0.2s;
+            border: 1px solid #ddd;
+        }
+        .product-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+        .product-card .price {
+            color: #b12704;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .product-card .btn-cart {
+            background-color: #ff9900;
+            border: none;
+            border-radius: 20px;
+            width: 100%;
+            padding: 8px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        .product-card .btn-cart:hover { background-color: #e68a00; }
+
+        /* Sidebar */
+        .sidebar { background: white; border-radius: 4px; padding: 16px; border: 1px solid #ddd; }
+        .sidebar h5 { font-size: 16px; font-weight: bold; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+        .sidebar a { display: block; padding: 6px 0; color: #0066c0; font-size: 14px; text-decoration: none; }
+        .sidebar a:hover { color: #c45500; text-decoration: underline; }
+        .sidebar a.active { font-weight: bold; color: #c45500; }
+
+        /* Buttons */
+        .btn-amazon {
+            background-color: #ff9900;
+            border: 1px solid #ff9900;
+            border-radius: 20px;
+            font-size: 13px;
+            padding: 6px 16px;
+        }
+        .btn-amazon:hover { background-color: #e68a00; }
+        .btn-amazon-outline {
+            border: 1px solid #ff9900;
+            color: #ff9900;
+            border-radius: 20px;
+            font-size: 13px;
+            padding: 6px 16px;
+            background: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #131921;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top navbar -->
+    <div class="navbar-top d-flex align-items-center justify-content-between">
+        <a class="logo" asp-controller="Shop" asp-action="Index">My<span>Shop</span></a>
+
+        <div class="search-bar d-flex">
+            <input type="text" class="form-control" placeholder="Search products..." />
+            <button>🔍</button>
+        </div>
+
+        <a class="cart-link" asp-controller="Cart" asp-action="Index">
+            🛒 Cart <span class="cart-count">@ViewBag.CartCount</span>
+        </a>
+    </div>
+
+    <!-- Secondary navbar -->
+    <div class="navbar-secondary">
+        <a asp-controller="Shop" asp-action="Index">All Products</a>
+        <a asp-controller="Orders" asp-action="Create">Checkout</a>
+        <a asp-controller="Admin" asp-action="Index">Admin</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="container-fluid px-4 mt-3">
+        @RenderBody()
+    </div>
+
+    <footer>
+        <p>&copy; @DateTime.Now.Year MyShop. All rights reserved.</p>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @if (User.Identity!.IsAuthenticated)
+{
+    <a asp-controller="Auth" asp-action="Logout">Logout</a>
+}
+</body>
+</html>

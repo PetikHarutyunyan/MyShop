@@ -1,0 +1,6 @@
+obj/
+bin/
+*.db
+*.db-shm
+*.db-wal
+appsettings.json

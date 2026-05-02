@@ -1,0 +1,68 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-2">
+        <div class="sidebar">
+            <h5>Categories</h5>
+            <a asp-controller="Shop" asp-action="Index"
+               class="@(ViewBag.CurrentCategory == null ? "active" : "")">All</a>
+            @foreach (var cat in ViewBag.Categories)
+            {
+                <a asp-controller="Shop" asp-action="Index"
+                   asp-route-categorySlug="@cat.Slug"
+                   class="@(ViewBag.CurrentCategory?.Id == cat.Id ? "active" : "")">
+                    @cat.Name
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- Products -->
+    <div class="col-md-10">
+        <h5 class="mb-3">
+            @if (ViewBag.CurrentCategory != null)
+            {
+                <span>@ViewBag.CurrentCategory.Name</span>
+            }
+            else
+            {
+                <span>All Products</span>
+            }
+            <small class="text-muted">(@Model.Count results)</small>
+        </h5>
+
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+            @foreach (var product in Model)
+            {
+                <div class="col">
+                    <div class="product-card">
+                        @if (!string.IsNullOrEmpty(product.Image))
+                        {
+                            <img src="/media/@product.Image" alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <img src="https://via.placeholder.com/200x200?text=No+Image" alt="No image" />
+                        }
+                        <a asp-controller="Shop" asp-action="Detail"
+                           asp-route-id="@product.Id"
+                           asp-route-slug="@product.Slug"
+                           style="color:#0066c0; text-decoration:none;">
+                            <strong>@product.Name</strong>
+                        </a>
+                        <div class="price mt-1">$@product.Price</div>
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <input type="hidden" name="quantity" value="1" />
+                            <button type="submit" class="btn btn-amazon">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+@model Order
+@{
+    ViewData["Title"] = "Payment Canceled";
+}
+
+<div class="text-center mt-5">
+    <h2 class="text-danger">Payment Canceled</h2>
+    <p>Your payment for Order #@Model.Id was canceled.</p>
+    <a asp-controller="Orders" asp-action="Created" asp-route-id="@Model.Id" 
+       class="btn btn-warning mt-3">
+        Try Again
+    </a>
+</div>

@@ -1,0 +1,81 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <!-- Product image -->
+    <div class="col-md-4">
+        <div style="background:white; padding:20px; border:1px solid #ddd; border-radius:4px;">
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <img src="/media/@Model.Image" class="img-fluid" />
+            }
+            else
+            {
+                <img src="https://via.placeholder.com/400x400?text=No+Image" class="img-fluid" />
+            }
+        </div>
+    </div>
+
+    <!-- Product info -->
+    <div class="col-md-5">
+        <div style="background:white; padding:20px; border:1px solid #ddd; border-radius:4px;">
+            <h3>@Model.Name</h3>
+            <p style="color:#0066c0;">@Model.Category.Name</p>
+            <hr />
+            <p style="font-size:14px; color:#555;">@Model.Description</p>
+        </div>
+    </div>
+
+    <!-- Buy box -->
+    <div class="col-md-3">
+        <div style="background:white; padding:20px; border:1px solid #ddd; border-radius:4px;">
+            <div style="color:#b12704; font-size:26px; font-weight:bold;">$@Model.Price</div>
+            <p style="color:green; font-size:13px;">✓ In Stock</p>
+            <hr />
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <div class="mb-2">
+                    <label style="font-size:13px;">Quantity</label>
+                    <select name="quantity" class="form-select form-select-sm w-50">
+                        @for (int i = 1; i <= 10; i++)
+                        {
+                            <option value="@i">@i</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-amazon w-100 mb-2">Add to Cart</button>
+            </form>
+            <a asp-controller="Cart" asp-action="Index" class="btn btn-amazon-outline w-100">
+                View Cart
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.Recommendations != null && ViewBag.Recommendations.Count > 0)
+{
+    <div class="mt-5">
+        <h5 style="border-bottom:2px solid #ff9900; padding-bottom:8px;">
+            Customers also bought
+        </h5>
+        <div class="row row-cols-2 row-cols-md-4 g-3 mt-2">
+            @foreach (var rec in ViewBag.Recommendations)
+            {
+                <div class="col">
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/200x200?text=No+Image" />
+                        <a asp-controller="Shop" asp-action="Detail"
+                           asp-route-id="@rec.Id"
+                           asp-route-slug="@rec.Slug"
+                           style="color:#0066c0; text-decoration:none;">
+                            <strong>@rec.Name</strong>
+                        </a>
+                        <div class="price mt-1">$@rec.Price</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

@@ -1,0 +1,64 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Products</h4>
+    <a asp-action="CreateProduct" class="btn btn-amazon">+ Add Product</a>
+</div>
+
+<div style="background:white; border:1px solid #ddd; border-radius:4px;">
+    <table class="table mb-0">
+        <thead style="background:#f3f3f3;">
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Available</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(product.Image))
+                        {
+                            <img src="/media/@product.Image"
+                                 style="width:50px; height:50px; object-fit:contain;" />
+                        }
+                        else
+                        {
+                            <span style="color:#aaa; font-size:12px;">No image</span>
+                        }
+                    </td>
+                    <td>@product.Name</td>
+                    <td>@product.Category?.Name</td>
+                    <td style="color:#b12704;">$@product.Price</td>
+                    <td>
+                        @if (product.Available)
+                        {
+                            <span style="color:green;">✓ Yes</span>
+                        }
+                        else
+                        {
+                            <span style="color:red;">✗ No</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="EditProduct" asp-route-id="@product.Id"
+                           class="btn btn-sm btn-amazon-outline">Edit</a>
+                        <form asp-action="DeleteProduct" method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this product?')">
+                            <input type="hidden" name="id" value="@product.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

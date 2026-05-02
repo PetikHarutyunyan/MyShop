@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h4 class="mb-4">Admin Dashboard</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div style="background:#131921; color:white; padding:20px; border-radius:4px;">
+            <div style="font-size:13px; color:#aaa;">Total Orders</div>
+            <div style="font-size:32px; font-weight:bold;">@ViewBag.TotalOrders</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div style="background:#ff9900; color:#131921; padding:20px; border-radius:4px;">
+            <div style="font-size:13px;">Paid Orders</div>
+            <div style="font-size:32px; font-weight:bold;">@ViewBag.PaidOrders</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div style="background:#232f3e; color:white; padding:20px; border-radius:4px;">
+            <div style="font-size:13px; color:#aaa;">Total Products</div>
+            <div style="font-size:32px; font-weight:bold;">@ViewBag.TotalProducts</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div style="background:#b12704; color:white; padding:20px; border-radius:4px;">
+            <div style="font-size:13px;">Total Revenue</div>
+            <div style="font-size:32px; font-weight:bold;">$@ViewBag.TotalRevenue</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <a asp-action="Products" class="btn btn-amazon w-100">Manage Products</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-action="Categories" class="btn btn-amazon w-100">Manage Categories</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-action="Orders" class="btn btn-amazon w-100">Manage Orders</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-action="Coupons" class="btn btn-amazon w-100">Manage Coupons</a>
+    </div>
+</div>
